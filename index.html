@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Silk &amp; Shade: Star Rail</title>
+<title>Aster Atelier: Star Rail</title>
 <meta name="description" content="Pet Phainon, Mydei, Aventurine: press and hold.">
-<meta property="og:title" content="Silk &amp; Shade: pet Phainon, Mydei, Aventurine and more">
+<meta property="og:title" content="Aster Atelier: pet Phainon, Mydei, Aventurine and more">
 <meta property="og:description" content="Headpats, 360° turns, capes to tug. Opens right away, nothing to download.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://yumi809.github.io/silk-and-shade-hsr/">
 <meta property="og:image" content="https://yumi809.github.io/silk-and-shade-hsr/Phainon/poster.jpg">
@@ -105,7 +105,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* Everybody at once, with a search. */
 #games button.all{padding:0 10px}#games svg.i{width:18px;height:18px}
 #all{width:min(760px,calc(100vw - 16px));height:min(720px,calc(100dvh - 24px));padding:12px 14px;border:0;border-radius:26px;background:#0e1823;color:#fff;overflow:hidden}
-#all::backdrop{background:#04080ca6}#all[open]{display:grid;grid-template:auto 1fr/1fr auto;gap:10px}
+#all::backdrop{background:#04080ca6}#all[open]{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;gap:10px}
 #all input{height:46px;min-width:0;padding:0 18px;border:0;border-radius:23px;background:#ffffff1a;color:#fff;font:600 16px "Segoe UI",system-ui,Roboto,sans-serif;outline-offset:-2px}
 #allx{width:46px;height:46px;border:0;border-radius:50%;background:#ffffff1a;color:#fff;font:400 26px/1 system-ui,sans-serif;cursor:pointer}
 #all>div{grid-column:1/-1;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;align-content:start}
@@ -124,6 +124,26 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wide:not(.desk) #top{left:8px;transform:none;align-items:flex-start}.wide:not(.desk) #roster{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain;max-width:calc(100vw - 230px)}.wide:not(.desk) #roster::-webkit-scrollbar{display:none}.wide:not(.desk) #roster button{flex:none}
 .wide:not(.desk) :is(#git,#wallp){padding:0 10px}.wide:not(.desk) :is(#git,#wallp) span{display:none}.wide:not(.desk) #uid{right:51px}
 @media(max-height:560px){.wide #tools{top:62px;transform:none;display:grid;grid-template-rows:repeat(4,38px);grid-auto-flow:column}.wide:not(.desk) #uid{right:100px}}
+/* App switcher: artwork from the official App Store listings. */
+#games{display:flex;align-items:center;gap:7px;padding:6px;border-radius:19px;background:rgba(10,18,31,.82);box-shadow:0 4px 18px #0003,inset 0 0 0 1px #ffffff21;backdrop-filter:blur(12px)}
+#games button.app,#games button.all{box-sizing:border-box;justify-content:center;padding:0;width:44px;height:44px;border-radius:13px;overflow:hidden;transition:transform .18s,box-shadow .18s}
+#games .app img{width:100%;height:100%;object-fit:cover}
+#games button.app[aria-pressed=true]{box-shadow:0 0 0 2px #ffda91,0 0 14px #ffc06255}
+#games button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#games button.all{background:#ffffff12}
+#games button.all svg{width:22px;height:22px}
+@media(hover:hover){#games button:hover{transform:translateY(-2px)}}
+body:not(.desk) #roster,.desk #roster{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
+#roster button{flex:none}
+@media(max-height:560px){#games{padding:4px;gap:6px}#games button.app,#games button.all{height:34px;width:34px;border-radius:10px}.wide:not(.desk) #top{top:5px;gap:2px}}
+@media(prefers-reduced-motion:reduce){#games button.app{transition:none}}
+#filters{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+#filters button{min-height:36px;padding:0 12px;border-radius:16px;color:#edf1f6;background:#ffffff0d;border:1px solid #ffffff20;font:600 13px system-ui;cursor:pointer}
+#filters button[aria-pressed=true]{background:#ffe1a7;color:#312614}
+#filters button:last-child{color:#ffda91;margin-left:auto}
+#filters button:disabled{opacity:.4;cursor:default}
+#all>div>p{grid-column:1/-1;text-align:center}
+#roster{scroll-padding-inline:12px}
 </style>
 </head>
 <body>
@@ -133,17 +153,17 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 <div id="pad"></div>
 <div id="fx"></div>
 <div id="say" role="status"></div>
-<div id="top"><div id="games"></div><nav id="roster"></nav></div>
+<div id="top"><div id="games" role="group"></div><nav id="roster"></nav></div>
 <div id="love"></div>
 <div id="menu" hidden></div>
 <aside id="panel"></aside>
 <div id="bar"></div>
 <div id="tools" class="side"></div>
 <div id="links" class="side"><button id="uid" hidden><small></small><b></b></button><button id="lang"></button><a id="wallp" href="../silk-and-shade-manato/wallpapers.html" target="_blank" rel="noopener" aria-label="Wallpapers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M4 20h16"/></svg><span>Wallpapers</span></a>
-<a id="git" href="https://github.com/yumi809/silk-and-shade-hsr" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8"/></svg><span>GitHub</span></a><a id="tg" href="https://t.me/mirou_miu_miu" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram: @mirou_miu_miu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.900 4.300 18.700 19.600c-.240 1.080-.880 1.340-1.780.840l-4.920-3.630-2.370 2.290c-.260.260-.480.480-.990.480l.350-5.010L18.110 6.330c.400-.350-.090-.550-.610-.200L6.230 13.220 1.370 11.700c-1.050-.330-1.070-1.050.220-1.560L20.560 2.830c.880-.330 1.650.200 1.340 1.470z"/></svg></a></div>
+<a id="git" href="https://github.com/yumi809/silk-and-shade-manato" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8"/></svg><span>GitHub</span></a><a id="tg" href="https://t.me/mirou_miu_miu" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram: @mirou_miu_miu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.900 4.300 18.700 19.600c-.240 1.080-.880 1.340-1.780.840l-4.920-3.630-2.370 2.290c-.260.260-.480.480-.990.480l.350-5.010L18.110 6.330c.400-.350-.090-.550-.610-.200L6.230 13.220 1.370 11.700c-1.050-.330-1.070-1.050.220-1.560L20.560 2.830c.880-.330 1.650.200 1.340 1.470z"/></svg></a></div>
 <div id="wait"></div>
 <div id="hug"></div>
-<dialog id="all"><input type="search" autocomplete="off"><button id="allx" aria-label="×">×</button><div></div></dialog>
+<dialog id="all"><input type="search" autocomplete="off"><button id="allx" aria-label="×">×</button><nav id="filters"></nav><div></div></dialog>
 <script src="screen.js"></script>
 <script>
 'use strict';
@@ -165,7 +185,7 @@ const TEXT={ru:{pose:'Позы',mood:'Лицо',game:'Игры',wear:'Одежд
 const ICON={all:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',video:'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',hd:'M3 6h18v12H3zM7 9.500v5M11 9.500v5M7 12h4M14 9.500v5h1.500a2.500 2.500 0 0 0 0-5z',wear:'M9 3 4 6 2 11l4 1v9h12v-9l4-1-2-5-5-3a3 3 0 0 1-6 0z',pose:'M12 7a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM5 11l7-1 7 1M12 10v6M12 16l-3.500 6M12 16l3.500 6',mood:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 14.500c2 2.600 6 2.600 8 0M9 9.500v.5M15 9.500v.5',dice:'M5 5h14v14H5zM9 9v.1M15 9v.1M12 12v.1M9 15v.1M15 15v.1',game:'M12 20C6 15.500 3 12.500 3 9a4.600 4.600 0 0 1 9-1.500A4.600 4.600 0 0 1 21 9c0 3.500-3 6.500-9 11z',round:'M21 12c0 2.500-4 4.500-9 4.500S3 14.500 3 12s4-4.500 9-4.500c2.600 0 5 .6 6.600 1.500M19 5v4.200h-4.200',light:'M12 16.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M19 5l-1.400 1.400M6.400 17.600 5 19',scene:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15.500 9v.1',
   sound:'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11',mute:'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5',photo:'M3 7.500h4L8.500 5h7L17 7.500h4V19H3zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',pause:'M8.500 5v14M15.500 5v14',play:'M8 5l11 7-11 7z',near:'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500 21 21M10.500 7.800v5.400M7.800 10.500h5.400',far:'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500 21 21M7.800 10.500h5.400',reset:'M4 5v5h5M4.600 10a8 8 0 1 1-.4 4',eye:'M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'};
 const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
-const MENU={pose:['stand','sit','armsOn','heartOn','arms','heart','spin'],mood:['smile','smirk','shy','wow','angry','wink'],game:['own','hug','hold','praise','wave','five','tickle','wag'],wear:['full','coat','tank','shorts']};
+const MENU={pose:['stand','sit','armsOn','heartOn','arms','heart','spin'],mood:['smile','smirk','shy','wow','angry','wink'],game:['own','hug','hold','praise','wave','five','tickle','wag'],wear:['full','coat']};
 const HEART='<svg viewBox="0 0 26 24"><path d="M13 23C5 16.500 1 12.500 1 7.500A6.200 6.200 0 0 1 13 5a6.200 6.200 0 0 1 12 2.500c0 5-4 9-12 15.500z"/></svg>';
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 // Russian where people read it (the language of the browser knows the region), English for the rest of the world.
@@ -176,7 +196,7 @@ const t=k=>TEXT[lang][k];
 // Every second picture of m and n may be left out: one film for 60 and for 30. s: old films, for whom nothing newer is there.
 const link=navigator.connection||{},phone=matchMedia('(pointer:coarse)').matches;
 let coded=false,sharp=false,tired='',part='m',wish=query.has('low')?'eco':query.has('high')?'high':{light:'eco',sharp:'high'}[store.get('quality')]||store.get('quality')||'auto',slow=!!link.saveData;
-const choose=()=>phone||wish==='mid'||wish==='eco'?'m':wish==='high'?'l':tired||'l';
+const choose=()=>wish==='mid'||wish==='eco'?'m':wish==='high'?'l':phone&&(!sharp||slow||innerHeight*devicePixelRatio<1280)?'m':tired||'l';
 const film_=canDecode().then(async yes=>{coded=yes&&!query.has('video');sharp=coded&&await canDecode('avc1.640028',1080,1920);part=choose();layers()});
 let heroes=[],hero,set,held=null,busy=0,calls=0;
 const cache=new Map(),WHOLE=[0,0,1,1];
@@ -249,7 +269,7 @@ function cue(v,src,at){
 }
 function fade(v,on,ms){
   if(coded){if(on)show_.show();return}   // one screen: the pictures melt into each other by themselves
-  v.style.transition=`opacity ${ms}ms linear`;v.classList.toggle('on',on)}
+  v.style.transition=`opacity ${ms}ms ease-in-out`;v.classList.toggle('on',on)}
 function start(v){const p=v.play();if(p)p.catch(()=>{})}
 
 // A pose he keeps until you let him go: its middle goes round, and after a touch he takes it up again.
@@ -496,8 +516,8 @@ async function refine(){
   else if(!move){await idle.slide(src,idle.currentTime,260);if(set===wear&&!top_&&!ready_&&!frozen)start(idle)}
 }
 // ---- the pace: measured all the time, and the work is cut to what this device can do, never the film ----
-// 0: 60 pictures a second. 1: 30 of them. 2: a lighter brush. 3: fewer dots than the glass has.
-const EASE=[{},{thin:1},{thin:1,plain:1},{thin:1,plain:1,dots:.75}];
+// 0: 60 pictures a second. 1: 30 of them. 2: a lighter brush. 3: legacy battery preset, still native resolution.
+const EASE=[{},{thin:1},{thin:1,plain:1},{thin:1,plain:1}];
 let ease=0,sure=true,counted=[0,0],bad=0,fine=0,share_=1;
 function pace(){   // where to begin: a phone with 30, and it shows itself what it can do
   const [was,at]=(store.get('pace')||'').split(':');
@@ -566,11 +586,13 @@ async function change(look){
 async function select(id,look='full'){
   const next=heroes.find(h=>h.id===id)||heroes[0],wear=next.looks[look]||next.looks.full;
   if(hero===next&&set===wear)return;
+  if(hero!==next){taps.length=0;answered=-1e4;lastSay=0;answer=null;say(null)}
   if(hero!==next&&unhug)unhug();
   if(hero===next&&changing)return;
   if(hero===next&&!whirling&&(set.to||[]).includes(look)&&next.looks[look]===wear)return change(look);
   changing=null;const same=hero===next&&coded;
   dressed=performance.now();const call=++calls,before=set;halt();frozen=false;lastMove='';answer=null;keep='';turns++;angle=0;turnOn=false;ready_=null;pulled=null;hero=next;set=wear;held=null;top_=null;bar();
+  store.set('aster.history',[next.id,...recentIds().filter(id=>id!==next.id)].slice(0,12).join(','));
   store.set('hero',next.id);store.set('hero-'+next.game,next.id);history.replaceState(null,'','#'+next.id);if(game!==next.game)group(next.game);
   for(const b of $('roster').children){const on=b.dataset.id===next.id;b.setAttribute('aria-pressed',on);if(on)$('roster').scrollTo({left:b.offsetLeft-($('roster').clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
   document.documentElement.style.setProperty('--tint',next.tint);
@@ -713,6 +735,29 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 
 // ---- he answers to how he is touched, not only to where ----
 let answer=null,answered=-1e4,began=0,strokes=0;const taps=[];
+// Original friendship lines. Alternate costumes have their own replies.
+const banter={
+ Manato:['Уши тоже слышат. Обоими сразу!','Both ears reporting for duty!'],
+ Wriothesley:['Чай в левом ящике. Печенье тоже. Только тише.','Tea is in the left drawer. Biscuits too. Keep it quiet.'],
+ Zhongli:['Два удара… Вы тоже заметили резонанс камня?','Two taps… Did you feel the stone resonate too?'],
+ Childe:['Раз, два… А где третий удар, товарищ?','One, two… Where’s the third strike, comrade?'],
+ Diluc:['На плече перо? Похоже, сокол вернулся.','A feather on my shoulder? My falcon must be back.'],
+ Alhaitham:['Я слышу тебя даже в наушниках.','I can hear you through the earpieces.'],
+ Kaveh:['Тише! Я только что провёл идеальную прямую!','Careful! That line was perfectly straight!'],
+ Neuvillette:['Полагаю, это ходатайство о перерыве?','Shall I take that as a motion for recess?'],
+ Itto:['Ха! Теперь твоя очередь изображать барабан!','Ha! Your turn to be the drum!'],
+ Flins:['Огонёк дрогнул. Видимо, ему тоже щекотно.','The flame flickered. Ticklish too, I see.'],
+ Kaeya:['Ага, отвлекаешь меня. Где вторая рука?','A distraction, eh? Where’s your other hand?'],
+ Ayato:['Дважды постучать и войти. А дверь где?','Knock twice and enter. Where’s the door?'],
+ Baizhu:['Чан Шэн, это тебя зовут?','Changsheng, was that for you?'],
+ Thoma:['Ниточка? Сейчас принесу швейный набор.','Loose thread? I’ll get the sewing kit.'],
+ NeuvilletteSP:['Да, жабо опять сбилось. Благодарю.','Ah, my cravat is crooked again. Thank you.'],
+ Ororon:['Так я проверяю спелость арбузов…','That’s how I check if a melon is ripe…'],
+ Ifa:['Эй, бро, сегодня на осмотре вроде не я!','Hey, bro, I thought I was the vet here!'],
+ DilucNight:['Так стучат свои. Откуда знаешь сигнал?','That’s our secret knock. How did you learn it?'],
+ Valeriy:['Сигнал принят. А что он значит?','Signal received. What does it mean?'],
+ KaeyaSail:['Две склянки? Пора менять вахту!','Two bells? Time to change the watch!']
+};
 function feel(zone){
   const now=performance.now(),long=now-began,kind=KIND(zone);taps.push([kind,now]);while(taps.length>6)taps.shift();
   const quick=taps.filter(([k,at])=>k===kind&&now-at<3000).length,near_=level()>=3,any=(...k)=>k[Math.floor(Math.random()*k.length)];
@@ -725,7 +770,15 @@ function feel(zone){
   else if(kind===6)say_=quick>=4?'angry':long>1200?'shy':null;             // the wings: he goes on hiding for a while
   else if(kind===2)say_=long>2600?any('smile','wink'):quick>=4?'wow':null;
   else if(kind===7)say_=long>3500?any('shy','smile'):null;                 // his hand, held for a while
-  if(say_&&!side()&&now-answered>5000&&set.clips.includes(say_)){answer=say_;answered=now;taps.length=0;file(set.dir,say_).catch(()=>{});if(say_==='own'&&hero.own)say(hero.own.said[lang],3800);setTimeout(()=>{if(answer===say_&&!held&&top_&&!pulled&&!led)rest()},1300)}   // soon, not after the whole clip
+  // Preserve triple head taps for the signature gesture.
+  if(!side() && quick===2 && long<800 && now-answered>5000 &&
+     (zone==='head'||/^(cheek|shoulder|chest)[LR]$/.test(zone)||zone==='abs')){
+    const reply=banter[hero.id]?.[lang==='ru'?0:1] || hero.lines?.[Math.max(1,kind*2+1)]?.[lang];
+    if(reply)say(reply,3200);
+    lastSay=now+3400;
+    if(zone!=='head') say_=kind===3?'shy':kind===2?'wink':'wow';
+  }
+  if(say_&&!side()&&now-answered>5000&&set.clips.includes(say_)){const owner=set,token=calls;answer=say_;answered=now;taps.length=0;file(set.dir,say_).catch(()=>{});if(say_==='own'&&hero.own)say(hero.own.said[lang],3800);setTimeout(()=>{if(owner===set&&token===calls&&answer===say_&&!held&&top_&&!pulled&&!led)rest()},1300)}   // soon, not after the whole clip
 }
 
 // ---- closeness, words, hearts ----
@@ -801,7 +854,7 @@ function lights(){
 function city(){
   const c=$('city'),w=innerWidth,h=innerHeight,side=(w-h*9/16)/2,on=document.body.classList.contains('wall')&&hero?.game==='zzz'&&side>h*.3;c.hidden=!on;
   const key=[on&&hero.id,w,h,devicePixelRatio].join();if(!on||c.dataset.key===key)return;c.dataset.key=key;
-  const k=Math.min(2,devicePixelRatio||1),x=c.getContext('2d'),tint=a=>hero.tint+Math.round(a*255).toString(16).padStart(2,'0');c.width=w*k;c.height=h*k;x.scale(k,k);
+  const k=(devicePixelRatio||1),x=c.getContext('2d'),tint=a=>hero.tint+Math.round(a*255).toString(16).padStart(2,'0');c.width=w*k;c.height=h*k;x.scale(k,k);
   // Dots of a comic print, large at the corner and gone before they reach him.
   const dots=(cx,cy,reach,a)=>{const d=h*.021;x.fillStyle=tint(a);x.beginPath();
     for(let j=0;j*d*.87<h+d;j++)for(let i=0;i*d<w+d;i++){const px=(i+(j%2)/2)*d,py=j*d*.87,r=d*.46*(1-Math.hypot(px-cx,py-cy)/reach);if(r>.4){x.moveTo(px+r,py);x.arc(px,py,r,0,7)}}x.fill()};
@@ -853,19 +906,40 @@ function wholeScreen(){if(document.fullscreenElement)document.exitFullscreen();e
 document.addEventListener('fullscreenchange',()=>{if(shown==='video'||document.body.classList.contains('desk'))bar()});
 // Everybody: a search, favourites first.
 const loved=()=>(store.get('loved')||'').split(',').filter(Boolean);
+const recentIds=()=>(store.get('aster.history')||'').split(',').filter(Boolean);
+let shelf='all';
+function searchKey(value){return value.toLowerCase().normalize('NFKD').replace(/ё/g,'е').replace(/[\s\p{M}\p{P}]/gu,'')}
 function crowd(){
-  const word=$('all').querySelector('input').value.trim().toLowerCase().replace(/ё/g,'е'),fits=h=>!word||(h.en+' '+h.ru+' '+h.id).toLowerCase().replace(/ё/g,'е').includes(word),mine=loved(),box=$('all').querySelector('div');
+  const word=searchKey($('all').querySelector('input').value),mine=loved(),box=$('all').querySelector('div');
+  const ru=lang==='ru',filters=$('filters'),history=recentIds();
+  const labels={all:ru?'Все':'All',liked:ru?'Избранные':'Favourites',recent:ru?'Недавние':'Recent',gi:'Genshin',hsr:'HSR',zzz:'ZZZ'};
+  const matches=h=>!word||[h.en,h.ru,h.id,...GAMES[h.game],h.game].some(s=>searchKey(s).includes(word));
+  const groupList=k=>k==='recent'?history.map(id=>heroes.find(h=>h.id===id)).filter(Boolean):heroes.filter(h=>k==='all'||(k==='liked'?mine.includes(h.id):h.game===k));
+  const visible=k=>groupList(k).filter(matches),pool=visible(shelf);
+  const random=button(ru?'Случайный герой':'Surprise me',()=>{
+    const other=pool.filter(h=>h!==hero);
+    if(other.length){$('all').close();select(other[Math.floor(Math.random()*other.length)].id)}
+  });
+  random.disabled=!pool.some(h=>h!==hero);
+  filters.replaceChildren(...['all','liked','recent',...games].map(k=>button(labels[k]+' · '+visible(k).length,()=>{
+    shelf=k;box.scrollTop=0;crowd();filters.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  },shelf===k)),random);
   const card=h=>{
     const f=document.createElement('figure'),b=button('',()=>{$('all').close();select(h.id)}),i=document.createElement('img'),like=mine.includes(h.id),l=button('',()=>{const m=loved(),was=f.getBoundingClientRect().top;store.set('loved',(m.includes(h.id)?m.filter(x=>x!==h.id):[...m,h.id]).join());crowd();const now=[...box.querySelectorAll('[data-like="'+h.id+'"]')].pop();if(now){box.scrollTop+=now.parentNode.getBoundingClientRect().top-was;now.focus({preventScroll:true})}},like);l.dataset.like=h.id;
     i.src=h.icon||h.id+'/icon.jpg';i.alt='';i.loading='lazy';b.append(i,h[lang]);if(h===hero)b.setAttribute('aria-current',true);l.innerHTML=HEART;l.ariaLabel=t('love_')+': '+h[lang];f.append(b,l);return f};
   const part=(name,list)=>{if(!list.length)return[];const q=document.createElement('h2');q.textContent=name;return[q,...list.map(card)]};
-  const all_=[...part(t('loved'),heroes.filter(h=>mine.includes(h.id)&&fits(h))),...games.flatMap(g=>part(GAMES[g][lang==='ru'?1:0],heroes.filter(h=>h.game===g&&fits(h))))];
+  const all_=shelf==='all'?games.flatMap(g=>part(GAMES[g][ru?1:0],pool.filter(h=>h.game===g))):pool.map(card);
   box.replaceChildren(...(all_.length?all_:[note(t('none'))]));
 }
-function everybody(){const d=$('all'),i=d.querySelector('input');i.value='';i.placeholder=i.ariaLabel=t('find');d.ariaLabel=t('all');$('allx').ariaLabel=lang==='ru'?'Закрыть':'Close';crowd();d.showModal();if(phone)$('allx').focus();else i.focus()}
+function everybody(){shelf='all';const d=$('all'),i=d.querySelector('input');i.value='';i.placeholder=i.ariaLabel=t('find');d.ariaLabel=t('all');$('allx').ariaLabel=lang==='ru'?'Закрыть':'Close';crowd();d.querySelector('div').scrollTop=0;d.showModal();if(phone)$('allx').focus();else i.focus()}
 $('all').querySelector('input').oninput=crowd;$('allx').onclick=()=>$('all').close();
 $('all').onclick=e=>{if(e.target===$('all'))$('all').close()};
 $('all').querySelector('input').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const b=e.target.value.trim()&&$('all').querySelector('figure button');if(b)b.click()}};
+$('roster').addEventListener('wheel',e=>{
+  const el=e.currentTarget;
+  if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||el.scrollWidth<=el.clientWidth)return;
+  el.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1);e.preventDefault()
+},{passive:false});
 function next_(by){const own=heroes.filter(h=>h.game===hero.game);select(own[(own.indexOf(hero)+by+own.length)%own.length].id)}
 const alone=()=>hero&&!hugging&&!document.hidden&&!held&&!drag&&!pulled&&!fingers.size&&!frozen&&!whirling&&!ready_&&!top_&&!changing;
 setInterval(()=>{
@@ -928,12 +1002,23 @@ const SHEET={
   },
   video(){
     const p=copy('idle'),now={l:set.big?'1440p':'1080p',m:'1080p',n:t('q_close'),s:'720p'}[p]+', '+(p==='l'||p!=='s'&&set.near&&!EASE[ease].thin?60:30)+' '+t('fps')+(coded&&show_?` · ${show_.size.join('×')} · ${Math.round(share_*100)}%`:'');
-    return[...WISHES.map(k=>button(t('q_'+k),()=>quality(k),wish===k)),note(t('q_tell')[wish]+' '+t('q_now')+': '+now),button(t('effects'),effects,!calm),...(document.documentElement.requestFullscreen?[button(t('full_'),wholeScreen,!!document.fullscreenElement)]:[])];
+    return[note(lang==='ru'?'Интерфейс · ПК от 1000 × 560 в альбомной ориентации':'Layout · Desktop needs 1000 × 560 landscape'),...layoutButtons(),...WISHES.map(k=>button(t('q_'+k),()=>quality(k),wish===k)),note(t('q_tell')[wish]+' '+t('q_now')+': '+now),button(t('effects'),effects,!calm),...(document.documentElement.requestFullscreen?[button(t('full_'),wholeScreen,!!document.fullscreenElement)]:[])];
   }};
 function choices(g){
   if(SHEET[g])return SHEET[g]();
   const list=MENU[g].filter(can);
-  if(g==='wear'&&!MENU.wear.some(k=>k!=='full'&&hero.looks[k]))return[note(t(['Zhongli','Ororon','Ifa','Caelus','DilucNight','Anton','Aventurine','AventurineWave','Argenti','BladeSP','DanHengTerra','Moze','Lighter','Wise','Lycaon','Hugo','Billy','Luocha','Seth','WiseBeach','Valeriy','Banyue','BillyStar','KaeyaSail','WiseSky','Sampo','Welt'].includes(hero.id)?'whole':'soon'))];
+  if(g==='wear'){
+    const pair=[['Kaeya','KaeyaSail'],['Diluc','DilucNight'],['Neuvillette','NeuvilletteSP'],['Blade','BladeSP'],['Aventurine','AventurineWave'],['Billy','BillyStar'],['Wise','WiseBeach','WiseSky']].find(ids=>ids.includes(hero.id));
+    const skins=pair?pair.map(id=>heroes.find(h=>h.id===id)).filter(Boolean):[];
+    const buttons=skins.map(h=>button(h[lang],()=>{if(h!==hero)select(h.id)},h===hero));
+    if(hero.looks.coat){
+      const seated=set===hero.looks.sit||bare();
+      const off=set===hero.looks.coat||bare();
+      const target=seated?(off?'sit':'sitcoat'):(off?'full':'coat');
+      if(hero.looks[target])buttons.push(button(name_('coat'),()=>select(hero.id,target),!off));
+    }
+    return buttons.length?buttons:[note(t('whole'))];
+  }
   const extra=g==='game'?[button(t('luck'),()=>luck()),button(t('parade'),()=>{parade=!parade;bar()},parade)]:[];
   return[...list.map(k=>keyed(k,button(name_(k),()=>{
     if(k==='stand')return select(hero.id,bare()&&hero.looks.coat?'coat':'full');
@@ -959,7 +1044,7 @@ function bar(){
   document.documentElement.lang=lang;$('uid').firstChild.textContent=t('friend');$('uid').lastChild.textContent='UID '+UID;$('lang').textContent=t('lang');$('lang').ariaLabel=lang==='ru'?'English':'Русский';
   if(!hero)return;
   tools();
-  [...$('games').children].forEach((b,i)=>{if(games[i])b.textContent=GAMES[games[i]][lang==='ru'?1:0];else b.title=b.ariaLabel=t('all')});
+  [...$('games').children].forEach((b,i)=>{if(games[i])b.title=b.ariaLabel=GAMES[games[i]][lang==='ru'?1:0];else b.title=b.ariaLabel=t('all')});
   for(const b of $('roster').children)b.title=b.ariaLabel=heroes.find(h=>h.id===b.dataset.id)[lang];
   if(document.body.classList.contains('desk')){
     const at=$('panel').scrollTop;$('menu').replaceChildren();$('love').hidden=false;
@@ -1004,8 +1089,15 @@ function allButton(){const b=button('',everybody);b.innerHTML=icon('all');b.clas
 function group(which){
   game=which;$('uid').hidden=which!=='gi';if(HOUSES[which])$('git').href='https://github.com/yumi809/'+HOUSES[which];
   $('games').hidden=heroes.length<2;
-  $('games').replaceChildren(...games.map(g=>button(GAMES[g][lang==='ru'?1:0],()=>{if(g!==game)select(leader(g).id)},g===game)),allButton());
-  for(const b of $('roster').children)b.hidden=games.length>1&&innerHeight>560&&heroes.find(h=>h.id===b.dataset.id).game!==game;
+  $('games').ariaLabel=lang==='ru'?'Выбор игры':'Choose a game';
+  $('games').replaceChildren(...games.map(g=>{
+    const b=button('',()=>{if(g!==game){open('');select(leader(g).id)}},g===game);
+    b.className='app';b.dataset.game=g;b.title=b.ariaLabel=GAMES[g][lang==='ru'?1:0];
+    const image=new Image(100,100);image.alt='';image.src=g+'.jpg';image.draggable=false;
+    image.onerror=()=>{b.textContent=g.toUpperCase()};
+    b.append(image);return b;
+  }),allButton());
+  for(const b of $('roster').children)b.hidden=games.length>1&&heroes.find(h=>h.id===b.dataset.id).game!==game;
   $('roster').scrollTo({left:0});
 }
 async function visit(g){   // the heroes of one game, wherever this page lies
@@ -1016,22 +1108,41 @@ async function visit(g){   // the heroes of one game, wherever this page lies
   for(const h of list){h.game=g;h.icon=`${base}${h.id}/icon.jpg`;for(const l of Object.values(h.looks))if(!l.dir.startsWith('../'))l.dir=base+l.dir}
   return list;
 }
+const allowed=new Set(["Wriothesley", "Zhongli", "Childe", "Diluc", "Alhaitham", "Kaveh", "Neuvillette", "Itto", "Flins", "Kaeya", "Ayato", "Baizhu", "Thoma", "NeuvilletteSP", "Ororon", "Ifa", "DilucNight", "Valeriy", "KaeyaSail", "Phainon", "Mydei", "DanHeng", "Aventurine", "Blade", "Ratio", "JingYuan", "Anaxa", "AventurineWave", "Khaslana", "Argenti", "Boothill", "BladeSP", "DanHengTerra", "Jiaoqiu", "Moze", "Sunday", "Gallagher", "Luocha", "Ashveil", "Caelus", "Sampo", "Gepard", "Welt", "Manato", "Lighter", "Wise", "Lycaon", "Harumasa", "Hugo", "Billy", "Seth", "WiseBeach", "Anton", "Banyue", "BillyStar", "WiseSky"]);
 function welcome(list){
-  heroes=['gi','hsr','zzz'].flatMap(g=>[...heroes,...list].filter(h=>h.game===g));
+  list=list.filter(h=>allowed.has(h.id));
+  heroes=Object.keys(HOUSES).flatMap(g=>[...heroes,...list].filter(h=>h.game===g));
+  for(const h of heroes)for(const key of Object.keys(h.looks))
+    if(!['full','sit','coat','sitcoat','heartOn','armsOn'].includes(key))delete h.looks[key];
   games=Object.keys(HOUSES).filter(g=>heroes.some(h=>h.game===g));
   $('roster').replaceChildren(...heroes.map(h=>{const b=document.createElement('button');b.dataset.id=h.id;b.title=b.ariaLabel=h[lang];b.setAttribute('aria-pressed',hero===h);b.style.backgroundImage=`url(${h.icon||h.id+'/icon.jpg'})`;b.onclick=()=>select(h.id);return b}));
   $('roster').hidden=heroes.length<2;
   if(hero)group(hero.game);
+  if($('all').open)crowd();
 }
 // His words stand under the portraits, however tall that block has become.
 new ResizeObserver(()=>document.documentElement.style.setProperty('--roster',$('top').offsetHeight+10+'px')).observe($('top'));
+let layoutMode=store.get('aster.layout')||'auto';
+function desktopLayout(){
+  const touch=matchMedia('(pointer:coarse)').matches ||
+    (navigator.maxTouchPoints>1 && !matchMedia('(hover:hover)').matches);
+  const room=innerWidth>=1000 && innerHeight>=560 && innerWidth>innerHeight;
+  return room && (layoutMode==='desktop'||(layoutMode==='auto'&&!touch));
+}
+function layoutButtons(){
+  const labels=lang==='ru'?['Авто','ПК','Телефон']:['Auto','Desktop','Mobile'];
+  return ['auto','desktop','mobile'].map((mode,i)=>button(labels[i],()=>{
+    layoutMode=mode;store.set('aster.layout',mode);layout();bar()
+  },layoutMode===mode));
+}
+matchMedia('(pointer:coarse)').addEventListener?.('change',()=>layout());
 function layout(){
   setTimeout(()=>{   // the classes below move him: measured after that
     const r=stage.getBoundingClientRect(),all=$('pad').getBoundingClientRect();his_.w=r.width/nearNow;his_.h=r.height/nearNow;his_.top=r.top-.28*his_.h*(1-nearNow)-panNow;his_.W=all.width;his_.H=all.height;look_(nearNow,panNow)});
   $('stars').replaceChildren();lights();
   document.body.classList.toggle('wide',innerWidth>innerHeight);
   document.body.classList.toggle('full',innerWidth<=innerHeight*9/16);
-  const desk=innerWidth>=1000&&innerHeight>=560;if(document.body.classList.contains('desk')!==desk){document.body.classList.toggle('desk',desk);shown='';bar()}
+  const desk=desktopLayout();if(document.body.classList.contains('desk')!==desk){document.body.classList.toggle('desk',desk);shown='';bar()}
   // A phone taller or narrower than the clip: fill it, crop the sides.
 }
 addEventListener('resize',layout);
